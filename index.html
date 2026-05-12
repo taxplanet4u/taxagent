@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>택스플래닛세무회계 - 사장님의 든든한 절세 파트너</title>
+    <meta name="description" content="업종 전문 세무사가 1:1 밀착 관리. 합리적인 기장료로 절세부터 경영현황판까지. 무료 상담 신청 시 첫달 기장료 혜택 제공.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .scroll-smooth { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .check-icon { color: #2563EB; margin-right: 0.5rem; flex-shrink: 0; }
+        @keyframes phone-shake {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.1); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-5deg) scale(1.1); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .phone-anim:hover { animation: phone-shake 0.5s ease-in-out; }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            70% { transform: scale(1.4); opacity: 0; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 9999px;
+            background: #2563EB;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+        .pulse-ring { position: relative; }
+        @keyframes count-up { from { opacity: 0; } to { opacity: 1; } }
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%);
+        }
+        .glass {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .stat-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .ticker {
+            animation: ticker-scroll 20s linear infinite;
+        }
+        @keyframes ticker-scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #facc15, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .review-card { transition: all 0.3s; }
+        .review-card:hover { transform: translateY(-4px); }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .shimmer-btn {
+            background: linear-gradient(90deg, #facc15 0%, #fef08a 50%, #facc15 100%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+        .section-divider {
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 scroll-smooth">
+
+    <!-- 긴급 알림 배너 -->
+    <div class="bg-yellow-400 text-blue-900 py-2 text-center text-sm font-bold overflow-hidden">
+        <div class="flex items-center justify-center gap-3 flex-wrap px-4">
+            <span class="animate-bounce">🔥</span>
+            <span>5월 한정! 신규 기장 계약 시 <strong>첫 달 기장료 무료</strong> + 세무조사 대응 보험 무료 가입</span>
+            <a href="#contact" class="underline hover:no-underline ml-2">지금 신청 →</a>
+        </div>
+    </div>
+
+    <!-- 헤더 -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50 top-0" style="top:40px">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center text-white font-black text-sm shadow">TP</div>
+                <div>
+                    <div class="text-xl font-black text-blue-900 tracking-tighter leading-none">TAX PLANET</div>
+                    <div class="text-xs font-medium text-gray-400 leading-none">택스플래닛세무회계</div>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-4 text-sm font-bold text-gray-600">
+                <a href="#about" class="hover:text-blue-700 transition">서비스 소개</a>
+                <a href="#price" class="hover:text-blue-700 transition">기장료 안내</a>
+                <a href="#dashboard" class="hover:text-blue-700 transition">경영현황판</a>
+                <a href="#consulting" class="hover:text-blue-700 transition">절세 컨설팅</a>
+                <a href="#reviews" class="hover:text-blue-700 transition">고객 후기</a>
+                <a href="tel:010-6502-5820" class="flex items-center px-4 py-2 border-2 border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition phone-anim">
+                    <span class="mr-2 text-lg">📞</span> 010-6502-5820
+                </a>
+                <a href="#contact" class="shimmer-btn px-5 py-2 text-blue-900 rounded-full font-bold shadow-md transition">무료상담 신청</a>
+            </nav>
+            <!-- 모바일 -->
+            <div class="md:hidden flex items-center gap-2">
+                <a href="tel:010-6502-5820" class="px-3 py-2 bg-blue-600 text-white rounded-full text-xs font-bold">📞 전화상담</a>
+                <a href="#contact" class="px-3 py-2 bg-yellow-400 text-blue-900 rounded-full text-xs font-bold">무료상담</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="relative pt-52 pb-24 lg:pt-56 lg:pb-36 hero-bg text-white overflow-hidden">
+        <!-- 배경 장식 -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <!-- 뱃지 -->
+            <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm font-medium text-blue-200 mb-6">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                지금 이 순간에도 <strong class="text-white">12명</strong>의 사장님이 상담 중입니다
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight">
+                세금 걱정은 <span class="gradient-text">택스플래닛</span>에 맡기고<br>
+                사장님은 <span class="border-b-4 border-yellow-400 pb-1">사업에만 집중</span>하세요
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-3xl mx-auto leading-relaxed">
+                개인·법인 업종별 전문 세무사가 <strong class="text-white">1:1 밀착 관리</strong><br>
+                놓치기 쉬운 공제 항목부터 정부 지원금, 경영현황판까지 꼼꼼하게 챙겨드립니다.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-4 mb-16">
+                <a href="#contact" class="px-10 py-4 shimmer-btn text-blue-900 font-black text-lg rounded-xl shadow-2xl hover:scale-105 transition transform">
+                    🎁 무료 절세 진단 받기
+                </a>
+                <a href="tel:010-6502-5820" class="px-10 py-4 glass text-white font-bold text-lg rounded-xl hover:bg-white/10 transition border border-white/20 phone-anim">
+                    📞 지금 바로 전화하기
+                </a>
+            </div>
+
+            <!-- 신뢰 지표 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div class="glass rounded-2xl p-4 stat-card">
+                    <div class="text-3xl font-black text-yellow-400">500<span class="text-lg">+</span></div>
+                    <div class="text-xs text-blue-200 mt-1">관리 중인 고객사</div>
+                </div>
+                <div class="glass rounded-2xl p-4 stat-card">
+                    <div class="text-3xl font-black text-yellow-400">98<span class="text-lg">%</span></div>
+                    <div class="text-xs text-blue-200 mt-1">고객 만족도</div>
+                </div>
+                <div class="glass rounded-2xl p-4 stat-card">
+                    <div class="text-3xl font-black text-yellow-400">1<span class="text-lg">시간</span></div>
+                    <div class="text-xs text-blue-200 mt-1">평균 답변 속도</div>
+                </div>
+                <div class="glass rounded-2xl p-4 stat-card">
+                    <div class="text-3xl font-black text-yellow-400">10<span class="text-lg">년+</span></div>
+                    <div class="text-xs text-blue-200 mt-1">업종별 전문 경력</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 통증 포인트 섹션 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-black text-gray-800 mb-4">혹시 이런 고민 하고 계신가요?</h2>
+                <p class="text-gray-500">많은 사장님들이 세금 때문에 매년 반복되는 고민을 하고 있습니다.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
+                <div class="bg-red-50 border border-red-100 rounded-2xl p-6 text-center hover:shadow-md transition">
+                    <div class="text-4xl mb-3">😰</div>
+                    <h3 class="font-bold text-gray-800 mb-2">"세금이 왜 이렇게 많이 나오지?"</h3>
+                    <p class="text-sm text-gray-500">공제 항목을 몰라서 매년 수백만 원을 더 납부하고 있습니다.</p>
+                </div>
+                <div class="bg-orange-50 border border-orange-100 rounded-2xl p-6 text-center hover:shadow-md transition">
+                    <div class="text-4xl mb-3">📋</div>
+                    <h3 class="font-bold text-gray-800 mb-2">"세무사가 설명을 안 해줘요"</h3>
+                    <p class="text-sm text-gray-500">신고만 해주고 끝. 왜 이렇게 됐는지 이해할 수가 없습니다.</p>
+                </div>
+                <div class="bg-yellow-50 border border-yellow-100 rounded-2xl p-6 text-center hover:shadow-md transition">
+                    <div class="text-4xl mb-3">💸</div>
+                    <h3 class="font-bold text-gray-800 mb-2">"갑자기 세금폭탄이 날아왔어요"</h3>
+                    <p class="text-sm text-gray-500">신고 때마다 예상치 못한 세금에 자금 계획이 무너집니다.</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="inline-flex items-center gap-3 bg-blue-700 text-white px-8 py-4 rounded-2xl shadow-lg">
+                    <span class="text-2xl">✅</span>
+                    <span class="font-bold text-lg">택스플래닛이 이 모든 고민을 해결해드립니다</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 기장료 섹션 -->
+    <section id="price" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-10">
+                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">Pricing Plan</span>
+                <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">합리적이고 투명한 기장료</h2>
+                <p class="text-gray-500">사업 유형에 맞는 탭을 선택하여 요금을 확인하세요.</p>
+            </div>
+            <div class="flex justify-center mb-12">
+                <div class="bg-white p-1 rounded-full shadow-md border inline-flex">
+                    <button onclick="switchTab('individual')" id="tab-individual" class="px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 bg-blue-600 text-white shadow-sm">개인사업자</button>
+                    <button onclick="switchTab('corporate')" id="tab-corporate" class="px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 text-gray-500 hover:text-blue-600">법인사업자</button>
+                </div>
+            </div>
+            <div id="content-individual" class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto fade-in">
+                <div class="bg-white rounded-2xl shadow-md p-8 border hover:border-blue-500 hover:shadow-xl transition-all duration-300 group">
+                    <h3 class="text-xl font-bold text-gray-500 mb-2">실속형 (간편)</h3>
+                    <div class="text-4xl font-black text-gray-800 mb-2">60,000원~<span class="text-base font-normal text-gray-400">/월</span></div>
+                    <p class="text-xs text-blue-600 font-bold mb-1">🎁 신규 계약 시 첫 달 무료</p>
+                    <p class="text-sm text-gray-400 mb-6">매출 1억 미만 사업자 추천</p>
+                    <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span><strong>장부 작성 및 부가세 신고</strong></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span><strong>전담 직원 1:1 배정</strong></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>각종 민원 서류 발급</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>정기 안내 메세지 제공</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 border-2 border-gray-200 text-gray-700 font-bold text-center rounded-lg hover:border-blue-500 hover:text-blue-500 group-hover:border-blue-500 transition">상담 신청하기</a>
+                </div>
+                <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-blue-600 relative transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold">BEST CHOICE</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">성장형 (일반)</h3>
+                    <div class="text-4xl font-black text-blue-600 mb-2">80,000원~<span class="text-base font-normal text-gray-400">/월</span></div>
+                    <p class="text-xs text-blue-600 font-bold mb-1">🎁 신규 계약 시 첫 달 무료</p>
+                    <p class="text-sm text-gray-400 mb-6">매출 1억 이상 ~ 5억 미만</p>
+                    <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span><strong>실속형 모든 서비스 포함</strong></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>인건비(원천세) 및 4대보험 신고</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>분기별 손익 보고서 제공</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>사업 이슈에 대한 세무사 상시 자문</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 bg-blue-600 text-white font-bold text-center rounded-lg hover:bg-blue-700 transition shadow-md">지금 시작하기</a>
+                </div>
+                <div class="bg-white rounded-2xl shadow-md p-8 border hover:border-blue-500 hover:shadow-xl transition-all duration-300 group">
+                    <h3 class="text-xl font-bold text-gray-500 mb-2">프리미엄 (성실/전문직)</h3>
+                    <div class="text-4xl font-black text-gray-800 mb-2">120,000원~<span class="text-base font-normal text-gray-400">/월</span></div>
+                    <p class="text-xs text-blue-600 font-bold mb-1">🎁 신규 계약 시 첫 달 무료</p>
+                    <p class="text-sm text-gray-400 mb-6">매출 5억 이상 또는 전문직</p>
+                    <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span><strong>성장형 모든 서비스 포함</strong></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>성실신고 확인 대상 관리</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>반기별 가결산 및 세액 예측</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>재산제세(양도/증여) 기초 상담</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>세무조사 리스크 사전 점검</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 border-2 border-gray-200 text-gray-700 font-bold text-center rounded-lg hover:border-blue-500 hover:text-blue-500 group-hover:border-blue-500 transition">상담 신청하기</a>
+                </div>
+            </div>
+            <div id="content-corporate" class="hidden grid md:grid-cols-3 gap-8 max-w-6xl mx-auto fade-in">
+                <div class="bg-white rounded-2xl shadow-md p-8 border hover:border-blue-500 hover:shadow-xl transition-all duration-300 group">
+                    <h3 class="text-xl font-bold text-gray-500 mb-2">스타트업 (신설)</h3>
+                    <div class="text-4xl font-black text-gray-800 mb-2">130,000원~<span class="text-base font-normal text-gray-400">/월</span></div>
+                    <p class="text-xs text-blue-600 font-bold mb-1">🎁 신규 계약 시 첫 달 무료</p>
+                    <p class="text-sm text-gray-400 mb-6">직원 없음 (1인 주주/대표)</p>
+                    <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>법인 기장 및 부가세 신고</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>무보수 대표이사 신고</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>법인 카드 및 경비 처리</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 border-2 border-gray-200 text-gray-700 font-bold text-center rounded-lg hover:border-blue-500 hover:text-blue-500 group-hover:border-blue-500 transition">상담 신청하기</a>
+                </div>
+                <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-blue-600 relative transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold">BEST CHOICE</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">비즈니스 (성장)</h3>
+                    <div class="text-4xl font-black text-blue-600 mb-2">150,000원~<span class="text-base font-normal text-gray-400">/월</span></div>
+                    <p class="text-xs text-blue-600 font-bold mb-1">🎁 신규 계약 시 첫 달 무료</p>
+                    <p class="text-sm text-gray-400 mb-6">직원 5인 미만</p>
+                    <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span><strong>스타트업 모든 서비스 포함</strong></li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>가지급금/가수금 집중 관리</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>주식 변동 및 이사회 회의록 검토</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 bg-blue-600 text-white font-bold text-center rounded-lg hover:bg-blue-700 transition shadow-md">지금 시작하기</a>
+                </div>
+                <div class="bg-white rounded-2xl shadow-md p-8 border hover:border-blue-500 hover:shadow-xl transition-all duration-300 group">
+                    <h3 class="text-xl font-bold text-gray-500 mb-2">엔터프라이즈</h3>
+                    <div class="text-4xl font-black text-gray-800 mb-2">200,000원~<span class="text-base font-normal text-gray-400">/월</span></div>
+                    <p class="text-xs text-blue-600 font-bold mb-1">🎁 신규 계약 시 첫 달 무료</p>
+                    <p class="text-sm text-gray-400 mb-6">직원 5인 이상</p>
+                    <ul class="space-y-3 mb-8 text-gray-600 text-sm">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>신용등급조회 서비스</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>세무조사 사전 진단 및 대응</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>경영 컨설팅 보고서 제공</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 border-2 border-gray-200 text-gray-700 font-bold text-center rounded-lg hover:border-blue-500 hover:text-blue-500 group-hover:border-blue-500 transition">상담 신청하기</a>
+                </div>
+            </div>
+            <p class="text-center text-gray-400 text-sm mt-8">* 조정료는 별도이며, 업종 난이도에 따라 기장료는 변동될 수 있습니다.</p>
+        </div>
+    </section>
+
+    <!-- 업종별 섹션 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">INDUSTRY SPECIALIST</span>
+                <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">내 업종을 가장 잘 아는 세무사</h2>
+                <p class="text-gray-500">사장님의 업종을 선택하고, 놓치고 있는 혜택을 확인해보세요.</p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="w-full md:w-1/3 flex flex-col gap-2">
+                    <button onclick="showIndustry('hospital')" id="btn-hospital" class="industry-btn text-left px-6 py-4 rounded-xl font-bold text-lg bg-blue-600 text-white shadow-md transition-all">🏥 병원 / 약국</button>
+                    <button onclick="showIndustry('manufacturing')" id="btn-manufacturing" class="industry-btn text-left px-6 py-4 rounded-xl font-bold text-lg bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:text-blue-600 transition-all">🏭 제조업 / 벤처</button>
+                    <button onclick="showIndustry('creator')" id="btn-creator" class="industry-btn text-left px-6 py-4 rounded-xl font-bold text-lg bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:text-blue-600 transition-all">🎬 유튜버 / 크리에이터</button>
+                    <button onclick="showIndustry('ecommerce')" id="btn-ecommerce" class="industry-btn text-left px-6 py-4 rounded-xl font-bold text-lg bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:text-blue-600 transition-all">🛍️ 쇼핑몰 / 통신판매</button>
+                    <button onclick="showIndustry('gym')" id="btn-gym" class="industry-btn text-left px-6 py-4 rounded-xl font-bold text-lg bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:text-blue-600 transition-all">💪 헬스장 / 필라테스</button>
+                    <button onclick="showIndustry('investment')" id="btn-investment" class="industry-btn text-left px-6 py-4 rounded-xl font-bold text-lg bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:text-blue-600 transition-all">🏗️ 부동산 / 투자법인</button>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <div id="industry-content" class="bg-blue-50 border border-blue-100 rounded-3xl p-8 md:p-10 relative overflow-hidden shadow-lg min-h-[400px]">
+                        <div class="fade-in">
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">병원 / 약국 전문</span>
+                            <h3 class="text-2xl font-black mb-6 text-gray-800">원장님, <span class="text-blue-600">MSO 설립</span> 검토해보셨나요?</h3>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-start text-gray-700"><span class="check-icon">✔</span><div><strong>MSO(병원경영지원회사)</strong>를 통한 합법적 절세 전략 수립</div></li>
+                                <li class="flex items-start text-gray-700"><span class="check-icon">✔</span><div><strong>고소득 전문직</strong> 특화 성실신고 및 자금 출처 소명 관리</div></li>
+                                <li class="flex items-start text-gray-700"><span class="check-icon">✔</span><div>페이닥터 네트제 급여 설계 및 <strong>4대보험 절감</strong> 컨설팅</div></li>
+                                <li class="flex items-start text-gray-700"><span class="check-icon">✔</span><div>고가의 의료기기 리스/렌탈 비용 처리 및 <strong>감가상각 최적화</strong></div></li>
+                            </ul>
+                            <a href="#contact" class="inline-block w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-md text-center">병의원 절세 진단 받기</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 경영현황판 섹션 -->
+    <section id="dashboard" class="py-24 bg-gradient-to-b from-white to-gray-50 border-t border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <span class="text-blue-600 font-bold tracking-wider uppercase text-sm mb-2 block">Smart Dashboard</span>
+                    <h2 class="text-3xl md:text-5xl font-black mb-6 leading-tight">우리 회사 자금 흐름,<br><span class="text-blue-600">경영현황판</span>으로 한눈에!</h2>
+                    <p class="text-gray-500 text-lg mb-8 leading-relaxed">복잡한 장부 확인은 이제 그만. 택스플래닛 고객이라면 누구나 제공받는 스마트한 경영현황판으로 매일 업데이트되는 매출, 매입, 예상 세액을 직관적으로 확인하세요.</p>
+                    <ul class="space-y-6 mb-10">
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4 flex-shrink-0 text-xl font-bold shadow-inner">1</div>
+                            <div><h4 class="font-bold text-gray-800 text-lg">실시간 매출·매입 현황</h4><p class="text-gray-500 text-sm mt-1 leading-relaxed">홈택스, 카드사, 은행 계좌 연동으로 누락 없는 매일의 자금 흐름을 정확하게 파악합니다.</p></div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4 flex-shrink-0 text-xl font-bold shadow-inner">2</div>
+                            <div><h4 class="font-bold text-gray-800 text-lg">예상 세액 자동 계산</h4><p class="text-gray-500 text-sm mt-1 leading-relaxed">부가세, 종소세, 법인세 등 다가오는 세금 신고 기간의 예상 납부액을 미리 대비할 수 있습니다.</p></div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4 flex-shrink-0 text-xl font-bold shadow-inner">3</div>
+                            <div><h4 class="font-bold text-gray-800 text-lg">PC / 모바일 간편 접속</h4><p class="text-gray-500 text-sm mt-1 leading-relaxed">언제 어디서든 앱이나 웹을 통해 우리 회사의 월간/연간 손익 보고서를 직관적인 그래프로 확인하세요.</p></div>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 bg-white border-2 border-blue-600 text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition shadow-sm">상담 신청하고 체험해보기 <span class="ml-2 font-black text-xl">→</span></a>
+                </div>
+                <div class="lg:w-1/2 w-full">
+                    <div class="bg-white rounded-3xl p-6 md:p-8 border border-gray-200 shadow-2xl relative transform hover:-translate-y-2 transition duration-500">
+                        <div class="absolute -top-5 -right-4 md:-right-6 bg-yellow-400 text-blue-900 font-black text-sm md:text-base px-5 py-2 rounded-full shadow-lg transform rotate-3">기장 고객 100% 무료!</div>
+                        <div class="flex justify-between items-end mb-6 border-b border-gray-100 pb-4">
+                            <div><h3 class="font-black text-gray-800 text-xl">📊 5월 경영현황 리포트</h3><p class="text-xs text-gray-400 mt-1">마지막 업데이트: 오늘 오전 09:00</p></div>
+                            <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-sm">👤</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                                <p class="text-xs text-gray-500 mb-1 font-medium">당월 누적 매출</p>
+                                <p class="text-2xl font-black text-blue-600">85,400,000<span class="text-sm font-normal text-gray-400 ml-1">원</span></p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                                <p class="text-xs text-gray-500 mb-1 font-medium">당월 누적 매입(비용)</p>
+                                <p class="text-2xl font-black text-red-500">42,150,000<span class="text-sm font-normal text-gray-400 ml-1">원</span></p>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-900 to-indigo-800 rounded-2xl p-6 text-white mb-6 shadow-md">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm text-blue-200 font-medium">7월 확정 부가가치세 예상액</span>
+                                <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">대비 필요</span>
+                            </div>
+                            <div class="text-3xl font-black text-yellow-400">약 4,320,000 원</div>
+                            <div class="mt-3 w-full bg-blue-950 rounded-full h-1.5"><div class="bg-yellow-400 h-1.5 rounded-full" style="width: 70%"></div></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-gray-100">
+                            <p class="text-sm text-gray-600 mb-4 font-bold">📈 최근 6개월 매출/매입 추이</p>
+                            <div class="flex items-end justify-between h-32 gap-3">
+                                <div class="w-full flex flex-col justify-end gap-1"><div class="w-full bg-blue-400 rounded-t-sm opacity-60" style="height:60%"></div><div class="w-full bg-red-300 rounded-t-sm opacity-60" style="height:40%"></div><div class="text-[10px] text-center text-gray-400 mt-2">12월</div></div>
+                                <div class="w-full flex flex-col justify-end gap-1"><div class="w-full bg-blue-400 rounded-t-sm opacity-60" style="height:70%"></div><div class="w-full bg-red-300 rounded-t-sm opacity-60" style="height:45%"></div><div class="text-[10px] text-center text-gray-400 mt-2">1월</div></div>
+                                <div class="w-full flex flex-col justify-end gap-1"><div class="w-full bg-blue-400 rounded-t-sm opacity-60" style="height:85%"></div><div class="w-full bg-red-300 rounded-t-sm opacity-60" style="height:50%"></div><div class="text-[10px] text-center text-gray-400 mt-2">2월</div></div>
+                                <div class="w-full flex flex-col justify-end gap-1"><div class="w-full bg-blue-400 rounded-t-sm opacity-60" style="height:65%"></div><div class="w-full bg-red-300 rounded-t-sm opacity-60" style="height:55%"></div><div class="text-[10px] text-center text-gray-400 mt-2">3월</div></div>
+                                <div class="w-full flex flex-col justify-end gap-1"><div class="w-full bg-blue-400 rounded-t-sm opacity-60" style="height:90%"></div><div class="w-full bg-red-300 rounded-t-sm opacity-60" style="height:60%"></div><div class="text-[10px] text-center text-gray-400 mt-2">4월</div></div>
+                                <div class="w-full flex flex-col justify-end gap-1"><div class="w-full bg-blue-600 rounded-t-sm shadow-sm" style="height:100%"></div><div class="w-full bg-red-400 rounded-t-sm shadow-sm" style="height:40%"></div><div class="text-[10px] text-center font-bold text-gray-800 mt-2">5월</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 절세 컨설팅 섹션 -->
+    <section id="consulting" class="py-24 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-start justify-between gap-12">
+                <div class="lg:w-1/2 lg:sticky lg:top-32">
+                    <span class="text-yellow-400 font-bold tracking-wider uppercase text-sm mb-2 block">Premium Strategy</span>
+                    <h2 class="text-3xl md:text-5xl font-black mb-6 leading-tight">세율 <span class="gradient-text">49.5%</span>의 부담,<br><span class="text-white">가족법인</span>으로 해결하세요.</h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">성실신고 대상이 되셨나요? 개인사업자의 높은 세율과 건보료 부담, 이제는 '법인 전환'과 '가족 법인' 설립으로 구조를 변경해야 할 때입니다. 합법적인 소득 분산과 자산 승계 플랜을 설계해드립니다.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-yellow-500 transition group">
+                            <div class="text-2xl mb-3 group-hover:scale-110 transition duration-300">📉</div>
+                            <h4 class="font-bold text-lg mb-2 text-white">세율 격차 활용</h4>
+                            <p class="text-sm text-gray-400">개인 최고세율 45% vs 법인 최저세율 9%<br>드라마틱한 세금 차이를 경험하세요.</p>
+                        </div>
+                        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-yellow-500 transition group">
+                            <div class="text-2xl mb-3 group-hover:scale-110 transition duration-300">👨‍👩‍👧‍👦</div>
+                            <h4 class="font-bold text-lg mb-2 text-white">소득 분산 효과</h4>
+                            <p class="text-sm text-gray-400">배우자와 자녀를 주주/임원으로 구성하여<br>소득을 나누고 누진세율을 낮춥니다.</p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-block px-8 py-4 bg-yellow-400 text-gray-900 font-black text-lg rounded-lg shadow-lg hover:bg-yellow-300 transition transform hover:-translate-y-1 w-full text-center md:w-auto">가족법인 1:1 컨설팅 신청</a>
+                </div>
+                <div class="lg:w-1/2 w-full space-y-8">
+                    <div class="bg-gray-800 border border-gray-700 rounded-3xl p-8 shadow-2xl">
+                        <div class="flex justify-between items-end mb-8 border-b border-gray-700 pb-6">
+                            <div><p class="text-gray-400 text-sm mb-1">Tax Saving Simulation</p><h3 class="text-xl font-bold text-white">절세 효과 시뮬레이션</h3></div>
+                            <span class="bg-green-500/20 text-green-400 text-xs font-bold px-3 py-1 rounded-full">예시 데이터</span>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-2"><span class="text-gray-300">개인사업자 (순이익 3억 가정)</span><span class="text-red-400 font-bold">약 9,460만원 납부</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-4"><div class="bg-red-500 h-4 rounded-full" style="width:85%"></div></div>
+                        </div>
+                        <div class="mb-8">
+                            <div class="flex justify-between text-sm mb-2"><span class="text-gray-300">가족법인 전환 시</span><span class="text-blue-400 font-bold">약 2,900만원 납부</span></div>
+                            <div class="w-full bg-gray-700 rounded-full h-4"><div class="bg-blue-500 h-4 rounded-full" style="width:35%"></div></div>
+                        </div>
+                        <div class="bg-gray-900/50 rounded-xl p-4 flex items-center justify-between">
+                            <div><p class="text-gray-400 text-xs">예상 절세액 (매년)</p><p class="text-yellow-400 text-2xl font-black">SAVE 6,500만원+</p></div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-3xl p-8 shadow-xl">
+                        <div class="mb-6 pb-4 border-b border-gray-700 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-white">Case 1. 자금 대여 및 부동산 취득</h3>
+                            <span class="bg-blue-600/20 text-blue-400 text-xs font-bold px-3 py-1 rounded-full">자산 증식</span>
+                        </div>
+                        <div class="bg-gray-700/50 rounded-xl p-4 border border-gray-600">
+                            <p class="text-gray-300 font-bold text-sm mb-1">증여세 0원 전략</p>
+                            <p class="text-gray-400 text-xs leading-relaxed">부모님이 법인에 자금을 대여하고, 법인은 그 자금으로 <span class="text-white font-bold">부동산을 취득</span>합니다. 증여가 아닌 '대여' 형식이므로 증여세가 발생하지 않습니다.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-3xl p-8 shadow-xl">
+                        <div class="mb-6 pb-4 border-b border-gray-700 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-white">Case 2. 주식 이전 및 차등 배당</h3>
+                            <span class="bg-yellow-600/20 text-yellow-400 text-xs font-bold px-3 py-1 rounded-full">이익 회수</span>
+                        </div>
+                        <div class="bg-gray-700/50 rounded-xl p-4 border border-gray-600">
+                            <p class="text-gray-300 font-bold text-sm mb-1">세금 없는 자산 이동</p>
+                            <p class="text-gray-400 text-xs leading-relaxed">부모 법인이 자녀 법인에게 배당 시, <span class="text-white font-bold">수입배당금 익금불산입</span> 제도를 활용하여 자산을 이전합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 고객 후기 섹션 -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">Customer Reviews</span>
+                <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">사장님들의 생생한 후기</h2>
+                <p class="text-gray-500">택스플래닛을 선택한 사장님들의 실제 경험을 확인하세요.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div class="review-card bg-white border border-gray-100 rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-xl mr-3">👨‍⚕️</div>
+                        <div><div class="font-bold text-gray-800">김○○ 원장</div><div class="text-xs text-gray-400">강남 피부과 원장</div></div>
+                        <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"MSO 설립 후 연간 세금이 <strong class="text-blue-600">약 3,200만원</strong> 절감됐습니다. 처음엔 반신반의했는데, 합법적으로 이렇게 줄일 수 있다는 게 놀랍습니다. 적극 추천드려요!"</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-400">2025년 10월 계약 · 기장 6개월째</div>
+                </div>
+                <div class="review-card bg-white border border-gray-100 rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-xl mr-3">🛒</div>
+                        <div><div class="font-bold text-gray-800">이○○ 대표</div><div class="text-xs text-gray-400">스마트스토어 셀러</div></div>
+                        <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"청년창업 세액감면 요건을 몰랐는데, 담당 세무사님이 먼저 챙겨주셔서 <strong class="text-blue-600">2년간 종소세 50% 감면</strong> 받았습니다. 이 혜택만으로도 기장료가 몇 배 이상 본전이에요!"</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-400">2024년 3월 계약 · 기장 14개월째</div>
+                </div>
+                <div class="review-card bg-white border border-gray-100 rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-xl mr-3">🎬</div>
+                        <div><div class="font-bold text-gray-800">박○○ 크리에이터</div><div class="text-xs text-gray-400">구독자 50만 유튜버</div></div>
+                        <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"유튜브 수익에 부가세 영세율이 적용된다는 걸 택스플래닛 통해서 처음 알았어요. <strong class="text-blue-600">부가세 환급도 받고</strong>, 법인 전환 타이밍도 잡아주셔서 정말 든든합니다."</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-400">2025년 1월 계약 · 기장 9개월째</div>
+                </div>
+                <div class="review-card bg-white border border-gray-100 rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-xl mr-3">🏭</div>
+                        <div><div class="font-bold text-gray-800">최○○ 대표</div><div class="text-xs text-gray-400">제조업 법인 대표</div></div>
+                        <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"설비 투자 시 통합투자세액공제를 제대로 챙겨주셔서 <strong class="text-blue-600">법인세 1,800만원</strong>이 줄었습니다. 기업부설연구소 설립도 도와주셔서 인건비 세액공제까지!"</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-400">2024년 6월 계약 · 기장 11개월째</div>
+                </div>
+                <div class="review-card bg-blue-600 text-white rounded-2xl p-6 shadow-xl">
+                    <div class="text-5xl font-black mb-2">98<span class="text-2xl">%</span></div>
+                    <div class="text-blue-100 font-bold mb-4">고객 만족도</div>
+                    <p class="text-blue-100 text-sm leading-relaxed">"기장 계약 고객 대상 만족도 조사 결과, 98%의 고객이 택스플래닛을 지인에게 추천하겠다고 답했습니다."</p>
+                    <div class="mt-4 pt-4 border-t border-blue-500 text-xs text-blue-200">2025년 4분기 내부 조사 기준</div>
+                </div>
+                <div class="review-card bg-white border border-gray-100 rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center text-xl mr-3">💪</div>
+                        <div><div class="font-bold text-gray-800">정○○ 원장</div><div class="text-xs text-gray-400">필라테스 스튜디오 원장</div></div>
+                        <div class="ml-auto text-yellow-400 text-sm">★★★★★</div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"인테리어 공사비 부가세 환급, 강사 계약서 노무 리스크 검토까지. <strong class="text-blue-600">첫 달에 받은 환급금만 150만원</strong>이 넘었어요. 진작 맡길걸 하는 생각이 들었습니다."</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-400">2025년 7월 계약 · 기장 5개월째</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ 섹션 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-12">
+                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-black mt-2 mb-4">자주 묻는 질문</h2>
+            </div>
+            <div class="space-y-4" id="faq-container">
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(0)" class="w-full text-left px-6 py-5 font-bold text-gray-800 flex justify-between items-center hover:bg-gray-50 transition">
+                        <span>기장료 외에 추가 비용이 있나요?</span>
+                        <span class="faq-icon text-blue-600 text-xl font-black">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-gray-600 text-sm leading-relaxed">
+                        부가세 신고, 종소세/법인세 신고 시 조정료가 별도로 발생할 수 있습니다. 조정료는 계약 전에 미리 안내해드리며, 업종 및 매출 규모에 따라 다릅니다. 특수 업무(양도소득세, 상속세 등)는 별도 수임료가 있습니다.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full text-left px-6 py-5 font-bold text-gray-800 flex justify-between items-center hover:bg-gray-50 transition">
+                        <span>다른 세무사에서 변경하는 게 복잡하지 않나요?</span>
+                        <span class="faq-icon text-blue-600 text-xl font-black">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-gray-600 text-sm leading-relaxed">
+                        세무사 변경은 매우 간단합니다. 저희가 기존 세무사에게 보내는 해지 통보 양식을 제공해드리고, 이후 모든 인수인계 과정을 대신 처리해드립니다. 사장님이 직접 하실 일은 거의 없습니다.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full text-left px-6 py-5 font-bold text-gray-800 flex justify-between items-center hover:bg-gray-50 transition">
+                        <span>경영현황판은 어떻게 사용하나요?</span>
+                        <span class="faq-icon text-blue-600 text-xl font-black">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-gray-600 text-sm leading-relaxed">
+                        기장 계약 후 초기 세팅(홈택스, 카드사 연동 등)을 저희가 도와드립니다. 이후에는 PC나 모바일로 언제든지 접속하여 실시간 매출·매입 현황과 예상 세액을 확인하실 수 있습니다. 추가 비용 없이 기장 고객 전원께 무료 제공됩니다.
+                    </div>
+                </div>
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full text-left px-6 py-5 font-bold text-gray-800 flex justify-between items-center hover:bg-gray-50 transition">
+                        <span>상담 후 바로 계약해야 하나요?</span>
+                        <span class="faq-icon text-blue-600 text-xl font-black">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-gray-600 text-sm leading-relaxed">
+                        전혀 그렇지 않습니다. 무료 상담은 말 그대로 무료이며, 어떠한 의무도 없습니다. 상담을 통해 현재 세금 상황을 점검받으시고, 충분히 검토하신 후에 결정하시면 됩니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 상담 신청 섹션 -->
+    <section id="contact" class="py-20 bg-blue-900 text-white">
+        <div class="container mx-auto px-6 text-center max-w-3xl">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-2 rounded-full text-sm font-medium text-blue-100 mb-6">
+                <span class="w-2 h-2 bg-red-400 rounded-full animate-pulse"></span>
+                5월 한정 이벤트 · 선착순 10명 마감 임박!
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black mb-4">지금 상담 신청하고<br><span class="text-yellow-400">첫 달 기장료 혜택</span> 받으세요</h2>
+            <p class="text-blue-200 mb-10">상담 신청을 남겨주시면 담당 세무사가 <strong class="text-white">1시간 이내</strong>에 직접 연락드립니다.</p>
+            
+            <form action="https://formspree.io/f/mdaaeboa" method="POST" class="bg-white rounded-2xl p-8 text-left text-gray-800 shadow-2xl">
+                <input type="hidden" name="_subject" value="택스플래닛 홈페이지 신규 상담 신청">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">회사명 (또는 예비창업)</label>
+                        <input type="text" name="company_name" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition" placeholder="예) 택스플래닛">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">연락처</label>
+                        <input type="tel" name="phone" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition" placeholder="010-0000-0000">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2">사업자 유형</label>
+                    <div class="flex gap-4 flex-wrap">
+                        <label class="flex items-center cursor-pointer"><input type="radio" name="business_type" value="개인사업자" class="mr-2" checked> 개인사업자</label>
+                        <label class="flex items-center cursor-pointer"><input type="radio" name="business_type" value="법인사업자" class="mr-2"> 법인사업자</label>
+                        <label class="flex items-center cursor-pointer"><input type="radio" name="business_type" value="예비창업자" class="mr-2"> 예비창업자</label>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2">주요 업종</label>
+                    <select name="industry" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition">
+                        <option value="">업종을 선택하세요</option>
+                        <option>병원 / 약국</option>
+                        <option>제조업 / 벤처</option>
+                        <option>유튜버 / 크리에이터</option>
+                        <option>쇼핑몰 / 통신판매</option>
+                        <option>헬스장 / 필라테스</option>
+                        <option>부동산 / 투자법인</option>
+                        <option>음식점 / 카페</option>
+                        <option>기타</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2">문의 내용</label>
+                    <textarea name="message" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition h-24" placeholder="문의 내용을 입력해주세요. (예: 기존 세무사 교체 원함 / 법인 전환 상담 / 절세 방법 문의)"></textarea>
+                </div>
+                <div class="flex items-start gap-3 mb-6 p-4 bg-blue-50 rounded-xl">
+                    <input type="checkbox" id="agree" required class="mt-1 cursor-pointer">
+                    <label for="agree" class="text-sm text-gray-600 cursor-pointer">개인정보 수집 및 이용에 동의합니다. 수집된 정보는 상담 목적으로만 사용되며, 상담 완료 후 즉시 파기됩니다.</label>
+                </div>
+                <button type="submit" class="w-full py-4 shimmer-btn text-blue-900 font-black text-xl rounded-xl shadow-lg hover:scale-[1.02] transition transform">
+                    🎁 무료 상담 신청하기 (첫 달 기장료 무료)
+                </button>
+                <p class="text-center text-gray-400 text-xs mt-3">📞 빠른 상담: <a href="tel:010-6502-5820" class="text-blue-600 font-bold hover:underline">010-6502-5820</a></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center text-white font-black text-sm">TP</div>
+                <h2 class="text-2xl font-bold text-white">택스플래닛세무회계</h2>
+            </div>
+            <div class="space-y-3 mb-8 text-sm md:text-base leading-relaxed">
+                <p><span class="font-medium">대표 세무사:</span> 소영록<span class="mx-2 text-gray-600">|</span><span class="font-medium">사업자등록번호:</span> 144-02-74164</p>
+                <p><span class="font-medium">주소:</span> 서울특별시 강남구 논현로76길 16, 302호 (역삼동)</p>
+                <p class="text-xl font-bold text-yellow-500 mt-2">Tel: <a href="tel:010-6502-5820" class="hover:text-yellow-300 transition">010-6502-5820</a></p>
+            </div>
+            <div class="flex justify-center gap-4 mb-6">
+                <a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition">개인정보처리방침</a>
+                <span class="text-gray-700">|</span>
+                <a href="#price" class="text-gray-500 hover:text-gray-300 text-sm transition">기장료 안내</a>
+                <span class="text-gray-700">|</span>
+                <a href="#contact" class="text-gray-500 hover:text-gray-300 text-sm transition">무료상담 신청</a>
+            </div>
+            <div class="text-xs text-gray-500">&copy; 2026 Tax Planet Tax Accounting. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <!-- 플로팅 전화 버튼 -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+        <a href="#contact" class="flex items-center gap-2 bg-yellow-400 text-blue-900 font-bold text-sm px-4 py-3 rounded-full shadow-xl hover:bg-yellow-300 transition hover:scale-105">
+            💬 무료상담
+        </a>
+        <a href="tel:010-6502-5820" class="pulse-ring flex items-center justify-center w-16 h-16 bg-blue-600 text-white rounded-full shadow-2xl hover:bg-blue-700 transition transform hover:scale-110 border-4 border-white phone-anim">
+            <span class="text-3xl">📞</span>
+        </a>
+    </div>
+
+    <script>
+        // 헤더 위치 조정 (배너 포함)
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.top = '0';
+                header.classList.add('shadow-md');
+            } else {
+                header.style.top = '40px';
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        function switchTab(type) {
+            const indContent = document.getElementById('content-individual');
+            const corpContent = document.getElementById('content-corporate');
+            const indTab = document.getElementById('tab-individual');
+            const corpTab = document.getElementById('tab-corporate');
+            if (type === 'individual') {
+                indContent.classList.remove('hidden');
+                corpContent.classList.add('hidden');
+                indTab.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+                indTab.classList.remove('text-gray-500');
+                corpTab.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                corpTab.classList.add('text-gray-500');
+            } else {
+                indContent.classList.add('hidden');
+                corpContent.classList.remove('hidden');
+                corpTab.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+                corpTab.classList.remove('text-gray-500');
+                indTab.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                indTab.classList.add('text-gray-500');
+            }
+        }
+
+        const industryData = {
+            'hospital': {
+                tag: '병원 / 약국 전문',
+                title: '원장님, <span class="text-blue-600">MSO 설립</span> 검토해보셨나요?',
+                list: ['<strong>MSO(병원경영지원회사)</strong>를 통한 합법적 절세 전략 수립','<strong>고소득 전문직</strong> 특화 성실신고 및 자금 출처 소명 관리','페이닥터 네트제 급여 설계 및 <strong>4대보험 절감</strong> 컨설팅','고가의 의료기기 리스/렌탈 비용 처리 및 <strong>감가상각 최적화</strong>'],
+                cta: '병의원 절세 진단 받기'
+            },
+            'manufacturing': {
+                tag: '제조업 / 벤처 전문',
+                title: '공장 설립하셨나요? <span class="text-blue-600">통합투자세액공제</span> 챙기세요.',
+                list: ['기계 장치 등 설비 투자에 대한 <strong>통합투자세액공제</strong> (최대 10~12%)','<strong>기업부설연구소</strong> 설립을 통한 인건비 세액공제 및 법인세 감면','<strong>벤처기업 인증</strong> 획득 시 법인세/소득세 50% 감면 컨설팅','정부 정책 자금 조달을 위한 <strong>재무제표 관리</strong> 및 신용등급 케어'],
+                cta: '제조업 혜택 확인하기'
+            },
+            'creator': {
+                tag: '유튜버 / 크리에이터 전문',
+                title: '애드센스 수익, <span class="text-blue-600">영세율(0%)</span> 적용 받으셨나요?',
+                list: ['해외 플랫폼(유튜브/트위치) 수익에 대한 <strong>부가가치세 영세율</strong> 적용','촬영 장비, 스튜디오 렌탈, 의상 구입비 등 <strong>방송 관련 비용 처리</strong>','<strong>3.3% 프리랜서 vs 사업자 등록</strong> 시뮬레이션을 통한 최적안 제시','고소득 크리에이터를 위한 <strong>법인 전환</strong> 타이밍 진단'],
+                cta: '크리에이터 절세 상담'
+            },
+            'ecommerce': {
+                tag: '쇼핑몰 / 통신판매 전문',
+                title: '청년 창업이신가요? <span class="text-blue-600">세금 100% 감면</span> 가능합니다.',
+                list: ['<strong>청년창업중소기업 세액감면</strong> 요건 검토 (소득세/법인세 50~100% 감면)','오픈마켓(네이버/쿠팡) <strong>매출 누락 방지</strong> 및 부가세 소명 대응','도소매업 특화 <strong>재고자산 수불부</strong> 관리 및 원가율 분석','해외 구매대행 사업자의 <strong>소명 자료 준비</strong> 및 마진율 관리'],
+                cta: '쇼핑몰 세무 진단하기'
+            },
+            'gym': {
+                tag: '헬스장 / 필라테스 전문',
+                title: '트레이너 4대보험, <span class="text-blue-600">노무 리스크</span> 없이 관리하세요.',
+                list: ['강사(프리랜서 3.3%) vs 근로자 <strong>노무 분쟁 예방 계약서</strong> 검토','회원권 환불 규정 및 <strong>선수금(매출) 인식 시기</strong> 세무 처리','<strong>현금영수증 의무 발행</strong> 업종 가산세 리스크 사전 차단','인테리어 초기 투자 비용에 대한 <strong>부가가치세 조기 환급</strong>'],
+                cta: '피트니스 전문 상담'
+            },
+            'investment': {
+                tag: '부동산 / 투자 법인 전문',
+                title: '부동산·주식 투자, <span class="text-blue-600">개인보다 법인</span>이 유리합니다.',
+                list: ['개인 양도소득세(최대 45%) vs <strong>법인세(9~19%)</strong> 세율 비교 분석','부동산 취득 시 <strong>대출 이자 비용</strong> 전액 경비 처리 가능','과밀억제권역 <strong>취득세 중과 배제</strong>를 위한 법인 설립 전략','자녀 주주 구성을 통한 <strong>증여세 없는 자산 이전</strong> 플랜'],
+                cta: '투자법인 설립 상담'
+            }
+        };
+
+        function showIndustry(id) {
+            document.querySelectorAll('.industry-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+            });
+            const activeBtn = document.getElementById('btn-' + id);
+            activeBtn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+            const data = industryData[id];
+            const contentDiv = document.getElementById('industry-content');
+            contentDiv.innerHTML = `
+                <div class="fade-in">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">${data.tag}</span>
+                    <h3 class="text-2xl font-black mb-6 text-gray-800">${data.title}</h3>
+                    <ul class="space-y-4 mb-8">
+                        ${data.list.map(item => `<li class="flex items-start text-gray-700"><span class="check-icon">✔</span><div>${item}</div></li>`).join('')}
+                    </ul>
+                    <a href="#contact" class="inline-block w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-md text-center">${data.cta}</a>
+                </div>
+            `;
+        }
+
+        function toggleFaq(idx) {
+            const items = document.querySelectorAll('.faq-item');
+            const answer = items[idx].querySelector('.faq-answer');
+            const icon = items[idx].querySelector('.faq-icon');
+            const isOpen = !answer.classList.contains('hidden');
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+            if (!isOpen) {
+                answer.classList.remove('hidden');
+                icon.textContent = '−';
+            }
+        }
+
+        // 스크롤 애니메이션
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('section').forEach(s => {
+            s.style.opacity = '1';
+            observer.observe(s);
+        });
+    </script>
+</body>
+</html>
